@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__context7__get-library-docs",
+      "mcp__context7__resolve-library-id",
+      "Bash(cat:*)",
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run fix-lint:*)",
+      "Bash(tree:*)",
+      "WebSearch",
+      "Bash(npm run dev:*)",
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(find src -type f ( -name \"*.ts\" -o -name \"*.tsx\" ) -exec grep -l 'from.*types' {} ;)",
+      "Bash(find . -type f ( -name \"*.ts\" -o -name \"*.tsx\" ) -not -path \"*/node_modules/*\" -not -path \"*/models/*\" -exec sed -i 's|from \"\"\\.\\./types\"\"|from \"\"../models\"\"|g' {} ;)",
+      "Bash(find . -type f ( -name \"*.ts\" -o -name \"*.tsx\" ) -not -path \"*/node_modules/*\" -not -path \"*/models/*\" -exec sed -i 's|from \"\"\\./types\"\"|from \"\"../models\"\"|g' {} ;)",
+      "WebFetch(domain:www.raycast.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

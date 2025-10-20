@@ -1,0 +1,260 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "speechly",
+  "title": "Speechly",
+  "description": "Speech-to-Text using OpenAI Whisper API with real-time waveform visualization",
+  "icon": "speechly.png",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "quick-record",
+      "title": "Quick Record",
+      "description": "Instantly start recording with your default prompt - no menu navigation required",
+      "mode": "view"
+    },
+    {
+      "name": "record-with-prompt",
+      "title": "Record with Prompt",
+      "description": "Select a specific prompt before recording - includes built-in and custom prompts",
+      "mode": "view"
+    },
+    {
+      "name": "transcription-history",
+      "title": "Transcription History",
+      "description": "View and manage your speech-to-text transcription history",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "transcriptionProvider",
+      "title": "Transcription Provider",
+      "description": "Choose which speech-to-text service to use for transcription",
+      "type": "dropdown",
+      "required": false,
+      "default": "openai",
+      "data": [
+        {
+          "title": "OpenAI Whisper (Recommended)",
+          "value": "openai"
+        },
+        {
+          "title": "Deepgram (Fast & Accurate)",
+          "value": "deepgram"
+        },
+        {
+          "title": "AssemblyAI",
+          "value": "assemblyai"
+        },
+        {
+          "title": "Groq Whisper (Ultra-Fast)",
+          "value": "groq"
+        },
+        {
+          "title": "Azure Speech Services",
+          "value": "azure"
+        }
+      ]
+    },
+    {
+      "name": "openaiApiKey",
+      "title": "OpenAI API Key",
+      "description": "Required for OpenAI Whisper transcription and ChatGPT text refinement. Get your key at platform.openai.com",
+      "type": "password",
+      "required": true
+    },
+    {
+      "name": "deepgramApiKey",
+      "title": "Deepgram API Key (Optional)",
+      "description": "For Deepgram transcription service. Get your key at console.deepgram.com",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "assemblyaiApiKey",
+      "title": "AssemblyAI API Key (Optional)",
+      "description": "For AssemblyAI transcription service. Get your key at assemblyai.com",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "groqApiKey",
+      "title": "Groq API Key (Optional)",
+      "description": "For Groq ultra-fast Whisper transcription. Get your key at console.groq.com",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "azureSpeechKey",
+      "title": "Azure Speech API Key (Optional)",
+      "description": "For Azure Speech Services transcription. Get your key at portal.azure.com",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "azureSpeechRegion",
+      "title": "Azure Speech Region (Optional)",
+      "description": "Azure region for Speech Services (e.g., eastus, westus)",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "eastus"
+    },
+    {
+      "name": "anthropicApiKey",
+      "title": "Anthropic API Key (Optional)",
+      "description": "For Claude AI text refinement. Get your key at console.anthropic.com",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "googleApiKey",
+      "title": "Google API Key (Optional)",
+      "description": "For Gemini AI text refinement. Get your key at makersuite.google.com",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "outputMode",
+      "title": "Output Mode",
+      "description": "Choose how to output the transcribed text",
+      "type": "dropdown",
+      "required": true,
+      "default": "clipboard",
+      "data": [
+        {
+          "title": "Copy Response to Clipboard",
+          "value": "clipboard"
+        },
+        {
+          "title": "Paste Response to Active App",
+          "value": "cursor"
+        },
+        {
+          "title": "Both (Clipboard + Paste)",
+          "value": "both"
+        }
+      ]
+    },
+    {
+      "name": "whisperModel",
+      "title": "Whisper Model",
+      "description": "Select the Whisper model to use for transcription",
+      "type": "dropdown",
+      "required": false,
+      "default": "whisper-1",
+      "data": [
+        {
+          "title": "Whisper-1 (Recommended)",
+          "value": "whisper-1"
+        }
+      ]
+    },
+    {
+      "name": "language",
+      "title": "Language (Optional)",
+      "description": "Specify the language of the audio (leave empty for auto-detection)",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "en, es, fr, de, etc."
+    },
+    {
+      "name": "maxRecordingDuration",
+      "title": "Max Recording Duration (seconds)",
+      "description": "Maximum duration for audio recording",
+      "type": "textfield",
+      "required": false,
+      "default": "60",
+      "placeholder": "60"
+    },
+    {
+      "name": "microphoneInitTimeout",
+      "title": "Microphone Initialization Timeout (seconds)",
+      "description": "How long to wait for microphone to initialize before showing error (1-25 seconds)",
+      "type": "textfield",
+      "required": false,
+      "default": "10",
+      "placeholder": "10"
+    },
+    {
+      "name": "enableSilenceDetection",
+      "title": "Enable Silence Detection",
+      "description": "Automatically stop recording after 5 seconds of silence",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "label": "Stop recording after 5 seconds of silence"
+    },
+    {
+      "name": "enableAiRefinement",
+      "title": "Apply Default AI Prompt",
+      "description": "Automatically apply the default prompt during Quick Record to refine transcribed text (explicit prompt selection always applies regardless of this setting)",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "label": "Use AI refinement by default"
+    },
+    {
+      "name": "aiRefinementProvider",
+      "title": "AI Refinement Provider",
+      "description": "Choose which AI service to use for text refinement",
+      "type": "dropdown",
+      "required": false,
+      "default": "openai",
+      "data": [
+        {
+          "title": "OpenAI ChatGPT (Recommended)",
+          "value": "openai"
+        },
+        {
+          "title": "Anthropic Claude 3.5 Sonnet",
+          "value": "anthropic"
+        },
+        {
+          "title": "Google Gemini 1.5 Pro",
+          "value": "google"
+        },
+        {
+          "title": "Grok (xAI)",
+          "value": "grok"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.67.0",
+    "@deepgram/sdk": "^4.11.2",
+    "@google/generative-ai": "^0.24.1",
+    "@raycast/api": "^1.103.0",
+    "@raycast/utils": "^2.2.1",
+    "@types/fluent-ffmpeg": "^2.1.27",
+    "assemblyai": "^4.18.0",
+    "audiomotion-analyzer": "^4.5.1",
+    "fluent-ffmpeg": "^2.1.3",
+    "form-data": "^4.0.1",
+    "groq-sdk": "^0.33.0",
+    "mic": "^2.1.2",
+    "microsoft-cognitiveservices-speech-sdk": "^1.46.0",
+    "openai": "^4.73.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "build": "ray build",
+    "publish": "npx @raycast/api@latest publish",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1"
+  },
+  "author": "poziel",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ]
+}
